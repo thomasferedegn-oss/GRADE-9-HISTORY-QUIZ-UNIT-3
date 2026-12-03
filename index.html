@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 9 History — Unit 3 Interactive Assessment</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .ethiopic {
+      font-family: 'Noto Sans Ethiopic', 'Inter', sans-serif;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+    }
+    .option-btn {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-btn:not(:disabled):hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.12);
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      70% { transform: scale(1.25); opacity: 0; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+    .speaking-pulse::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      border: 2px solid #059669;
+      animation: pulseRing 1.4s infinite;
+    }
+    /* Custom scrollbar for question navigator */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-slate-50 via-emerald-50/30 to-amber-50/40">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-700 to-teal-800 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+          H9
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Grade 9 History — Unit 3</h1>
+          <p class="text-xs text-slate-500 hidden sm:block">Peoples &amp; States in Ethiopia and the Horn to the End of the 13th C.</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- British Female Narrator Controls -->
+        <div class="flex items-center gap-1.5 bg-slate-100 px-2.5 py-1.5 rounded-xl border border-slate-200">
+          <button id="narratorToggleBtn" type="button" onclick="toggleAutoNarrate()" title="Toggle Auto-Narration (British Female Voice)"
+            class="relative flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+            </svg>
+            <span id="narratorStatusText">UK Voice: ON</span>
+          </button>
+          <button id="readAloudBtn" type="button" onclick="narrateCurrentScreen()" title="Read Current Question Aloud"
+            class="p-1.5 rounded-lg text-slate-700 hover:bg-white hover:text-emerald-700 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Teacher Dashboard Button -->
+        <button type="button" onclick="openTeacherDashboard()"
+          class="flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition shadow-sm">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          <span>Teacher Dashboard</span>
+          <span id="submissionBadge" class="ml-1 bg-amber-400 text-slate-950 text-[11px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notification Banner (Replaces alert) -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3">
+    <span id="toastIcon" class="text-amber-400 font-bold text-lg">!</span>
+    <p id="toastMessage" class="text-sm font-medium"></p>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- SCREEN 1: REGISTRATION / WELCOME -->
+    <section id="welcomeScreen" class="glass-card rounded-3xl shadow-xl p-6 sm:p-10">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 mb-3">
+            Interactive Examination &bull; 45 Items Total
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            Unit 3 Comprehensive Assessment
+          </h2>
+          <p class="text-slate-600 mt-1.5 text-sm sm:text-base">
+            Peoples and States in Ethiopia and the Horn to the End of the 13th Century (40 Multiple-Choice + 5 Interactive Matching Items)
+          </p>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 shrink-0">
+          <div class="text-xs font-semibold text-amber-800 uppercase">Narrator Voice</div>
+          <div id="voiceDetectedLabel" class="text-sm font-bold text-slate-900 mt-0.5">British Female Narrator Ready</div>
+          <button type="button" onclick="testBritishVoice()" class="mt-2 text-xs font-semibold text-emerald-700 hover:text-emerald-900 underline">
+            Test British Voice Greeting
+          </button>
+        </div>
+      </div>
+
+      <!-- Rules & Features Highlight -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-6">
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <div class="font-bold text-slate-900 text-sm mb-1">1. Irreversible Feedback</div>
+          <p class="text-xs text-slate-600 leading-relaxed">Once an option is selected, your choice is locked immediately, highlighting the correct answer in green.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <div class="font-bold text-slate-900 text-sm mb-1">2. Bilingual Explanations</div>
+          <p class="text-xs text-slate-600 leading-relaxed">Every item provides detailed historical explanations in both <strong>English</strong> and <strong>Amharic (አማርኛ)</strong>.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <div class="font-bold text-slate-900 text-sm mb-1">3. Teacher Email Report</div>
+          <p class="text-xs text-slate-600 leading-relaxed">Upon submission, results are logged to the Teacher Dashboard and ready to send to <strong>mesayferedegn2@gmail.com</strong>.</p>
+        </div>
+      </div>
+
+      <!-- Student Identification Form -->
+      <form id="registrationForm" onsubmit="startQuiz(event)" class="space-y-5 mt-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="studentName" class="block text-sm font-bold text-slate-800 mb-1.5">
+              Student Full Name <span class="text-rose-600">*</span>
+            </label>
+            <input type="text" id="studentName" required placeholder="e.g., Abebe Kebede Tadesse"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 text-sm sm:text-base" />
+          </div>
+          <div>
+            <label for="studentId" class="block text-sm font-bold text-slate-800 mb-1.5">
+              Student ID Number <span class="text-rose-600">*</span>
+            </label>
+            <input type="text" id="studentId" required placeholder="e.g., G9-0428/18"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 text-sm sm:text-base" />
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p class="text-xs text-slate-500">
+            All 45 items are auto-graded. You can navigate freely using Back, Skip / Jump Next, or the Question Grid.
+          </p>
+          <button type="submit"
+            class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-700 to-teal-700 hover:from-emerald-800 hover:to-teal-800 text-white font-bold text-base shadow-lg shadow-emerald-700/20 flex items-center justify-center gap-2 transition cursor-pointer">
+            <span>Start Examination</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- SCREEN 2: ACTIVE QUIZ INTERFACE -->
+    <section id="quizScreen" class="hidden space-y-5">
+      <!-- Top Student & Progress Bar -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold" id="displayStudentId">ID: ---</span>
+            <span class="font-bold text-slate-800 text-sm sm:text-base" id="displayStudentName">Student Name</span>
+          </div>
+          <div class="flex items-center gap-3 text-xs sm:text-sm font-semibold">
+            <span class="text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
+              Score: <span id="liveScore">0</span> / 45
+            </span>
+            <span class="text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg">
+              Answered: <span id="answeredCount">0</span> / 45
+            </span>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-emerald-600 to-teal-500 transition-all duration-300" style="width: 2.2%"></div>
+        </div>
+
+        <!-- Question Navigator Strip -->
+        <div class="mt-3 pt-3 border-t border-slate-100">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Quick Jump Navigator (1–40 MCQ &bull; 41–45 Matching)</span>
+            <button type="button" onclick="jumpToNextUnanswered()" class="text-xs font-semibold text-amber-700 hover:text-amber-900 underline">
+              Jump to Next Unanswered &rarr;
+            </button>
+          </div>
+          <div id="questionGrid" class="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="glass-card rounded-3xl shadow-lg p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span id="questionCategoryBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-800">
+            Part I: Multiple Choice
+          </span>
+          <div class="flex items-center gap-2">
+            <span id="lockBadge" class="hidden px-2.5 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-700">
+              Answer Locked
+            </span>
+            <button type="button" onclick="narrateCurrentScreen()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-100 text-amber-900 hover:bg-amber-200 transition">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z"/>
+              </svg>
+              <span>Listen</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Stem -->
+        <div class="mb-6">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-1" id="questionNumberLabel">
+            Question 1 of 45
+          </div>
+          <h3 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+            Loading question...
+          </h3>
+          <p id="matchingPromptBox" class="hidden mt-3 p-4 rounded-2xl bg-amber-50/90 border border-amber-200 text-slate-900 font-semibold text-base">
+            <!-- Matching Column A item displayed prominently here -->
+          </p>
+        </div>
+
+        <!-- Options Container -->
+        <div id="optionsContainer" class="grid grid-cols-1 gap-3">
+          <!-- Options injected dynamically -->
+        </div>
+
+        <!-- Instant Bilingual Feedback Panel -->
+        <div id="feedbackPanel" class="hidden mt-6 rounded-2xl p-5 border-2 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span id="feedbackStatusBadge" class="px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wide"></span>
+              <span id="feedbackCorrectLabel" class="text-sm font-bold"></span>
+            </div>
+            <button type="button" onclick="narrateExplanation()"
+              class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white/80 hover:bg-white text-slate-800 border border-slate-300 transition">
+              Read Explanation
+            </button>
+          </div>
+
+          <div class="space-y-3 text-sm leading-relaxed">
+            <div class="bg-white/85 p-3.5 rounded-xl border border-slate-200/80">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 mb-1">English Explanation</div>
+              <p id="explanationEn" class="text-slate-800"></p>
+            </div>
+            <div class="bg-white/85 p-3.5 rounded-xl border border-slate-200/80 ethiopic">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800 mb-1">አማርኛ ማብራሪያ (Amharic Explanation)</div>
+              <p id="explanationAm" class="text-slate-900 text-[15px]"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons (Back, Skip / Jump Next, Submit) -->
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" id="backBtn" onclick="prevQuestion()"
+            class="px-5 py-3 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+            <span>Back</span>
+          </button>
+
+          <div class="flex items-center gap-2.5 ml-auto">
+            <button type="button" id="skipBtn" onclick="skipOrNextQuestion()"
+              class="px-5 py-3 rounded-xl font-bold text-sm bg-amber-100 text-amber-900 hover:bg-amber-200 flex items-center gap-2 transition">
+              <span id="skipBtnText">Skip / Jump Next</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+
+            <button type="button" id="submitQuizBtn" onclick="submitQuiz()"
+              class="px-6 py-3 rounded-xl font-extrabold text-sm bg-emerald-700 text-white hover:bg-emerald-800 shadow-md shadow-emerald-700/20 flex items-center gap-2 transition">
+              <span>Submit Exam</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: RESULTS & EMAIL SUBMISSION -->
+    <section id="resultScreen" class="hidden space-y-6">
+      <div class="glass-card rounded-3xl shadow-xl p-6 sm:p-10 text-center">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800 mb-3">
+          Assessment Completed &amp; Auto-Graded
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900" id="resStudentName">Student Name</h2>
+        <p class="text-sm font-semibold text-slate-500 mt-1" id="resStudentId">Student ID: ---</p>
+
+        <!-- Score Summary Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 my-7 max-w-2xl mx-auto">
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <div class="text-xs font-bold text-emerald-800 uppercase">Total Score</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-900 mt-1" id="resTotalScore">0 / 45</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-teal-50 border border-teal-200">
+            <div class="text-xs font-bold text-teal-800 uppercase">Percentage</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-teal-900 mt-1" id="resPercentage">0%</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+            <div class="text-xs font-bold text-amber-800 uppercase">Grade</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-amber-900 mt-1" id="resLetterGrade">-</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-100 border border-slate-200">
+            <div class="text-xs font-bold text-slate-600 uppercase">Unanswered</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1" id="resUnanswered">0</div>
+          </div>
+        </div>
+
+        <!-- Primary Action: Email Score to Teacher -->
+        <div class="max-w-xl mx-auto bg-slate-50 border border-slate-200 rounded-2xl p-5 mb-6">
+          <h3 class="font-bold text-slate-900 text-base">Send Official Score Report to Teacher</h3>
+          <p class="text-xs text-slate-600 mt-1 mb-4">
+            Click below to dispatch your complete score breakdown directly to <strong class="text-slate-900">mesayferedegn2@gmail.com</strong>.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3 justify-center">
+            <a id="mailtoLink" href="#"
+              class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-700 to-teal-700 hover:from-emerald-800 hover:to-teal-800 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+              <span>Send Score via Email</span>
+            </a>
+            <button type="button" onclick="copyReportToClipboard()"
+              class="px-5 py-3.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 font-bold text-sm transition">
+              Copy Report Text
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button type="button" onclick="openTeacherDashboard()"
+            class="px-5 py-2.5 rounded-xl bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 transition">
+            View Teacher Summary Dashboard
+          </button>
+          <button type="button" onclick="retakeQuiz()"
+            class="px-5 py-2.5 rounded-xl bg-slate-200 text-slate-800 font-semibold text-sm hover:bg-slate-300 transition">
+            Start New Examinee Session
+          </button>
+        </div>
+      </div>
+
+      <!-- Detailed Question-by-Question Review -->
+      <div class="glass-card rounded-3xl shadow-lg p-6 sm:p-8">
+        <h3 class="text-lg font-extrabold text-slate-900 mb-4">Complete Answer Review &amp; Bilingual Explanations</h3>
+        <div id="reviewList" class="space-y-4">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: TEACHER NOTIFICATION & SUMMARY DASHBOARD -->
+    <section id="teacherScreen" class="hidden space-y-6">
+      <div class="glass-card rounded-3xl shadow-xl p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-200">
+          <div>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-100 text-amber-900">
+              Instructor Portal
+            </span>
+            <h2 class="text-2xl font-extrabold text-slate-900 mt-2">Teacher Results &amp; Notification Dashboard</h2>
+            <p class="text-xs sm:text-sm text-slate-600">Recipient Email: <strong>mesayferedegn2@gmail.com</strong> &bull; Stored locally in browser session</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="exportCSV()"
+              class="px-4 py-2.5 rounded-xl bg-emerald-700 text-white text-xs sm:text-sm font-bold hover:bg-emerald-800 transition">
+              Export CSV
+            </button>
+            <button type="button" onclick="closeTeacherDashboard()"
+              class="px-4 py-2.5 rounded-xl bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold hover:bg-slate-300 transition">
+              &larr; Return
+            </button>
+          </div>
+        </div>
+
+        <!-- Class Analytics Summary -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-slate-500 uppercase">Total Examinees</div>
+            <div class="text-2xl font-extrabold text-slate-900 mt-1" id="dashTotalStudents">0</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <div class="text-xs font-bold text-emerald-800 uppercase">Average Score</div>
+            <div class="text-2xl font-extrabold text-emerald-900 mt-1" id="dashAvgScore">0%</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-teal-50 border border-teal-200">
+            <div class="text-xs font-bold text-teal-800 uppercase">Highest Score</div>
+            <div class="text-2xl font-extrabold text-teal-900 mt-1" id="dashHighScore">0 / 45</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+            <div class="text-xs font-bold text-amber-800 uppercase">Pass Rate (&ge;50%)</div>
+            <div class="text-2xl font-extrabold text-amber-900 mt-1" id="dashPassRate">0%</div>
+          </div>
+        </div>
+
+        <!-- Results Table -->
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 text-xs uppercase">
+                <th class="py-3 px-4 font-bold">#</th>
+                <th class="py-3 px-4 font-bold">Student Full Name</th>
+                <th class="py-3 px-4 font-bold">ID Number</th>
+                <th class="py-3 px-4 font-bold">Score</th>
+                <th class="py-3 px-4 font-bold">Percentage</th>
+                <th class="py-3 px-4 font-bold">Grade</th>
+                <th class="py-3 px-4 font-bold">Timestamp</th>
+                <th class="py-3 px-4 font-bold">Email Action</th>
+              </tr>
+            </thead>
+            <tbody id="dashboardTableBody" class="divide-y divide-slate-200 bg-white">
+              <tr>
+                <td colspan="8" class="py-8 text-center text-slate-500">No submissions recorded yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="py-4 text-center text-xs text-slate-500 border-t border-slate-200/70 bg-white/60">
+    Grade 9 History Interactive Assessment &bull; Unit 3: Peoples and States in Ethiopia and the Horn to the End of the 13th Century
+  </footer>
+
+  <script>
+    // =========================================================================
+    // COMPREHENSIVE 45-ITEM QUESTION BANK (40 MCQs + 5 Interactive Matching)
+    // =========================================================================
+    const quizItems = [
+      // --- 40 MULTIPLE CHOICE QUESTIONS ---
+      {
+        id: 1,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Language Super-Families',
+        question: 'Into which two major linguistic super-families do linguists classify the languages spoken in Ethiopia and the Horn?',
+        options: [
+          'Afro-Asiatic and Nilo-Saharan',
+          'Cushitic and Semitic',
+          'Chari-Nile and Koman',
+          'Omotic and Niger-Congo'
+        ],
+        correct: 0,
+        en: 'Linguists classify all indigenous languages spoken in Ethiopia and the Horn into two major super-families: Afro-Asiatic and Nilo-Saharan. Cushitic, Semitic, and Omotic are sub-families within Afro-Asiatic, while Chari-Nile and Koman belong to Nilo-Saharan.',
+        am: 'የቋንቋ ምሁራን በኢትዮጵያና በአፍሪካ ቀንድ የሚነገሩ ቋንቋዎችን በሁለት ዋና ዋና የቋንቋ ልዕለ-ቤተሰቦች (Super-families) ይከፍሏቸዋል፤ እነሱም አፍሮ-እስያቲክ (Afro-Asiatic) እና ናይሎ-ሰሃራን (Nilo-Saharan) ናቸው። ኩሻዊ፣ ሴማዊ እና ኦሞአዊ በአፍሮ-እስያቲክ ስር የሚገኙ ንዑስ ቤተሰቦች ናቸው።'
+      },
+      {
+        id: 2,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Language Families',
+        question: 'Which language family covers the largest sector of Ethiopia’s population in both areal coverage and speaker size?',
+        options: [
+          'Semitic',
+          'Cushitic',
+          'Omotic',
+          'Koman'
+        ],
+        correct: 1,
+        en: 'The Cushitic language family (within the Afro-Asiatic super-family) is spoken by the vast majority of the population in Ethiopia and the Horn and covers the widest geographical area.',
+        am: 'በአፍሮ-እስያቲክ ልዕለ-ቤተሰብ ስር የሚገኘው የኩሻዊ (Cushitic) ቋንቋ ቤተሰብ በኢትዮጵያና በአፍሪካ ቀንድ ውስጥ በተናጋሪዎች ብዛትም ሆነ በሚሸፍነው የቆዳ ስፋት ከፍተኛውን ድርሻ ይይዛል።'
+      },
+      {
+        id: 3,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Cushitic Sub-Divisions',
+        question: 'North Cushitic is represented today solely by which language spoken in Northwestern Eritrea?',
+        options: [
+          'Bilen',
+          'Tegra',
+          'Beja',
+          'Awign'
+        ],
+        correct: 2,
+        en: 'In ancient times, Northern Cushitic stretched between the Red Sea and the Nile Valley. Today, it is represented solely by the Beja language spoken in Northwestern Eritrea.',
+        am: 'በጥንት ዘመን በቀይ ባህርና በናይል ሸለቆ መካከል ተስፋፍቶ የነበረው ሰሜን ኩሻዊ (North Cushitic) ዛሬ በሰሜን ምዕራብ ኤርትራ በሚነገረው በቤጃ (Beja) ቋንቋ ብቻ ይወከላል።'
+      },
+      {
+        id: 4,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Central Cushitic',
+        question: 'Which group of languages belongs to the Central Cushitic sub-division?',
+        options: [
+          'Oromo, Afar, Somali, and Saho',
+          'Hadiya, Kambata, Sidama, and Gedeo',
+          'Amharic, Argobba, Harari, and Zay',
+          'Bilen, Qimant, Himitagna, and Awign'
+        ],
+        correct: 3,
+        en: 'Central Cushitic is represented by the Bilen language in Eritrea and the Agaw languages—specifically Qimant, Himitagna, and Awign—in Ethiopia.',
+        am: 'ማዕከላዊ ኩሻዊ (Central Cushitic) በኤርትራ በሚነገረው ብሌን (Bilen) እና በኢትዮጵያ በሚነገሩት የአገው ቋንቋዎች ማለትም ቅማንት፣ ኽምጣኛ እና አውኛ ይወከላል።'
+      },
+      {
+        id: 5,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Eastern Cushitic',
+        question: 'Which of the following pairs belongs to the Highland East Cushitic language branch?',
+        options: [
+          'Afar and Somali',
+          'Hadiya and Sidama',
+          'Konso and Gidole',
+          'Dassenech and Saho'
+        ],
+        correct: 1,
+        en: 'Highland East Cushitic languages are spoken in the central highlands of Ethiopia and include Hadiya, Kambata, Tambaro, Halaba, Sidama, Gedeo, and Burji. Afar, Somali, Konso, Gidole, Dassenech, and Saho belong to Lowland East Cushitic.',
+        am: 'የደጋ ምሥራቅ ኩሻዊ (Highland East Cushitic) ቋንቋዎች ሀዲያ፣ ከምባታ፣ ጠምባሮ፣ ሀላባ፣ ሲዳማ፣ ጌዴኦ እና ቡርጂን ያካትታሉ። አፋር፣ ሶማሌ፣ ኮንሶ እና ሳሆ ደግሞ የቆላ ምሥራቅ ኩሻዊ ናቸው።'
+      },
+      {
+        id: 6,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Semitic Languages',
+        question: 'Which Southern Semitic language spoken in Ethiopia is specifically noted as being extinct today?',
+        options: [
+          'Zay',
+          'Argobba',
+          'Gafat',
+          'Siltie'
+        ],
+        correct: 2,
+        en: 'Southern Semitic consists of Amharic, Argobba, Gafat, Guraghigna, Siltie, Harari, and Zay. Among these, Gafat has become extinct due to the disappearance of its native speakers.',
+        am: 'ደቡብ ሴማዊ ቋንቋዎች አማርኛ፣ አርጎብኛ፣ ጋፋት፣ ጉራጊኛ፣ ስልጤኛ፣ ሐረሪ እና ዛይን ያካትታሉ። ከእነዚህም መካከል የጋፋት (Gafat) ቋንቋ ተናጋሪዎቹ በመጥፋታቸው ምክንያት የጠፋ ቋንቋ ሆኗል።'
+      },
+      {
+        id: 7,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Omotic Languages',
+        question: 'Where do the majority of Omotic-speaking peoples traditionally reside?',
+        options: [
+          'Along the Ethio-Sudanese border',
+          'In the northern Tigray highlands',
+          'Across the Red Sea coastal lowlands',
+          'In and around the Omo River basin'
+        ],
+        correct: 3,
+        en: 'Most Omotic-speaking peoples—such as Wolaita, Gamo, Dawuro, Konta, Ari, and Hamer—reside in southwestern Ethiopia in and around the Omo River basin.',
+        am: 'አብዛኞቹ የኦሞአዊ (Omotic) ቋንቋ ተናጋሪ ሕዝቦች በደቡብ ምዕራብ ኢትዮጵያ በኦሞ ወንዝ ተፋሰስ እና በአካባቢው ይኖራሉ።'
+      },
+      {
+        id: 8,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Omotic Distribution',
+        question: 'Which two Omotic-speaking groups live significantly farther north than the main Omo River basin cluster?',
+        options: [
+          'Shinasha and Anfillo',
+          'Wolaita and Gamo',
+          'Keficho and Shekkacho',
+          'Dawuro and Konta'
+        ],
+        correct: 0,
+        en: 'In earlier times, Omotic speakers extended much farther north. Today, the Shinasha in the Benishangul-Gumuz region and the Anfillo in Wallaga remain as northern representatives of the Omotic family.',
+        am: 'ቀደም ባሉት ጊዜያት የኦሞአዊ ቋንቋ ተናጋሪዎች እስከ ሰሜን አካባቢ ተስፋፍተው ነበር፤ ለዚህም በቤኒሻንጉል ጉሙዝ የሚገኙት ሺናሻዎች እና በወለጋ የሚገኙት አንፊሎዎች ዋና ምሳሌዎች ናቸው።'
+      },
+      {
+        id: 9,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Nilo-Saharan Super-Family',
+        question: 'Which two language families constitute the Nilo-Saharan super-family in Ethiopia?',
+        options: [
+          'Cushitic and Omotic',
+          'Northern and Southern Semitic',
+          'Chari-Nile and Koman',
+          'Ometo and Gonga'
+        ],
+        correct: 2,
+        en: 'In Ethiopia, speakers of the Nilo-Saharan super-family live mainly along the Ethio-Sudanese border and are divided into two families: Chari-Nile and Koman.',
+        am: 'በኢትዮጵያ በዋናነት በኢትዮ-ሱዳን ድንበር አካባቢ የሚኖሩት የናይሎ-ሰሃራን ልዕለ-ቤተሰብ ተናጋሪዎች በሁለት ቤተሰቦች ይከፈላሉ፤ እነሱም ቻሪ-ናይል (Chari-Nile) እና ኮማን (Koman) ናቸው።'
+      },
+      {
+        id: 10,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Koman Family',
+        question: 'Which of the following peoples speaks a language belonging to the Koman family of the Nilo-Saharan super-family?',
+        options: [
+          'Anuak',
+          'Nuer',
+          'Kunama',
+          'Gumuz'
+        ],
+        correct: 3,
+        en: 'The Koman family includes Gumuz, Koma, Sese, Ma’o, and Komo. Anuak, Nuer, and Kunama belong to the Chari-Nile family.',
+        am: 'የኮማን (Koman) ቋንቋ ቤተሰብ ጉሙዝ፣ ኮማ፣ ሰሴ፣ ማኦ እና ኮሞን ያካትታል። አኙዋክ፣ ኑዌር እና ኩናማ ግን በቻሪ-ናይል ቤተሰብ ስር ይመደባሉ።'
+      },
+      {
+        id: 11,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Indigenous Religions',
+        question: 'In the indigenous Oromo religion of Waqeffanna, through what spirits is the power of the Supreme Being Waqa manifested?',
+        options: [
+          'Ayyana',
+          'Qallitti',
+          'Adulis',
+          'Mukarib'
+        ],
+        correct: 0,
+        en: 'Waqeffanna is centered on belief in one Supreme Being called Waqa, whose power is manifested through spirits known as Ayyana. Revered spiritual leaders, Qallu (male) and Qallitti (female), act as intermediaries.',
+        am: 'በኦሮሞ ባህላዊ እምነት (ዋቄፈና) ዋቃ (Waqa) አንድ ፈጣሪ ሲሆን ኃይሉ የሚገለጸው አያና (Ayyana) በሚባሉ መንፈሳዊ ኃይሎች አማካኝነት ነው። ቃሉ እና ቃሊቲ ደግሞ በሕዝቡና በአያና መካከል አገናኝ ሆነው ያገለግላሉ።'
+      },
+      {
+        id: 12,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Religious Concepts',
+        question: 'What term describes the phenomenon in which indigenous religious practices and beliefs are fused with Christianity or Islam?',
+        options: [
+          'Monotheism',
+          'Syncretism',
+          'Liturgy',
+          'Polytheism'
+        ],
+        correct: 1,
+        en: 'Syncretism is the blending or fusion of indigenous religious beliefs and rituals with introduced world religions such as Christianity and Islam.',
+        am: 'ሲንክሬቲዝም (Syncretism) ማለት ሀገር በቀል ባህላዊ እምነቶችና ሥርዓቶች እንደ ክርስትና እና እስልምና ካሉ ሃይማኖቶች ጋር ተዋህደው የሚገኙበት ክስተት ነው።'
+      },
+      {
+        id: 13,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Judaism in Ethiopia',
+        question: 'Which statement accurately describes a major similarity between the Bete-Israel and the Ethiopian Orthodox Tewahedo Church?',
+        options: [
+          'Both rejected the Old Testament scriptures',
+          'Both originated during the seventh century AD',
+          'Both rejected the use of Ge\'ez in worship',
+          'Both used Ge\'ez for liturgy and observed Old Testament customs'
+        ],
+        correct: 3,
+        en: 'Both Judaism (practiced by the Bete-Israel) and the Ethiopian Orthodox Tewahedo Church adhere to the Old Testament, use Ge’ez as their liturgical language, and share similar priestly hierarchy and customs.',
+        am: 'ቤተ-እስራኤላውያን የሚከተሉት የአይሁድ እምነት እና የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተክርስቲያን ሁለቱም የብሉይ ኪዳንን ሕግጋት ይከተላሉ እንዲሁም ግእዝን ለቅዳሴና ለጸሎት ቋንቋነት ይጠቀማሉ።'
+      },
+      {
+        id: 14,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Introduction of Christianity',
+        question: 'Who converted King Ezana and his close associates to Christianity around 330 AD?',
+        options: [
+          'Frumentius',
+          'Atnatewos',
+          'Abune Baselios',
+          'Yekuno Amlak'
+        ],
+        correct: 0,
+        en: 'Christianity was introduced to Aksum around 330 AD by Frumentius (Freminatos), who converted King Ezana and his court, making Christianity the state religion.',
+        am: 'ክርስትና በ330 ዓ.ም ገደማ ወደ ኢትዮጵያ የገባው በፍሬምናጦስ (Abune Selama) አማካኝነት ሲሆን ንጉሥ ኢዛናንና ቤተሰቡን በማሳመን ክርስትና የመንግሥት ሃይማኖት እንዲሆን አድርጓል።'
+      },
+      {
+        id: 15,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — The Nine Saints',
+        question: 'What was the significance of the arrival of the \'Nine Saints\' in Ethiopia toward the end of the fifth century?',
+        options: [
+          'They expelled Jesuit missionaries from Gondar',
+          'They translated the Bible into Ge\'ez and spread Christianity among the masses',
+          'They established the first Muslim sultanate on the Dahlak Islands',
+          'They consecrated Abune Baselios as the first Ethiopian Patriarch'
+        ],
+        correct: 1,
+        en: 'Toward the end of the 5th century, the Nine Saints arrived in Aksum, translated the Bible into Ge’ez, established churches and monasteries, and spread Christianity beyond the royal court to the broad masses.',
+        am: 'በ5ኛው መቶ ክፍለ ዘመን መገባደጃ ላይ ወደ ኢትዮጵያ የመጡት ዘጠኙ ቅዱሳን መጽሐፍ ቅዱስን ወደ ግእዝ ተርጉመዋል፣ ገዳማትን መሥርተዋል እንዲሁም ክርስትና በሰፊው ሕዝብ ዘንድ እንዲስፋፋ አድርገዋል።'
+      },
+      {
+        id: 16,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Early Monasteries',
+        question: 'Which monastery is identified as the first monastery established in Ethiopia following the arrival of the Nine Saints?',
+        options: [
+          'Debre-Libanos',
+          'Debre-Hayiq',
+          'Debre-Damo',
+          'Debre-Bizan'
+        ],
+        correct: 2,
+        en: 'Following the arrival of the Nine Saints in the late fifth century, Debre-Damo was established as the very first monastery in Ethiopia.',
+        am: 'ዘጠኙ ቅዱሳን ወደ ኢትዮጵያ ከመጡ በኋላ በመጀመሪያ የተመሠረተው ገዳም የደብረ ዳሞ (Debre-Damo) ገዳም ነው።'
+      },
+      {
+        id: 17,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Church Leadership',
+        question: 'In which year did Abune Baselios become the first Ethiopian Patriarch, ending the tradition of Egyptian bishops leading the Ethiopian Orthodox Church?',
+        options: [
+          '1959',
+          '1636',
+          '1270',
+          '1150'
+        ],
+        correct: 0,
+        en: 'From the consecration of Frumentius by Patriarch Atnatewos of Alexandria until 1959, the head of the Ethiopian Orthodox Church was always an Egyptian bishop. In 1959, Abune Baselios became the first Ethiopian Patriarch.',
+        am: 'ከአቡነ ሰላማ (ፍሬምናጦስ) ጀምሮ የኢትዮጵያ ቤተክርስቲያን ጳጳሳት ከግብፅ እስክንድርያ ይላኩ የነበረ ሲሆን ይህ ባህል በ1959 (እ.ኤ.አ) አቡነ ባስልዮስ የመጀመሪያው ኢትዮጵያዊ ፓትርያርክ ሆነው ሲሾሙ አብቅቷል።'
+      },
+      {
+        id: 18,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Catholicism & Jesuits',
+        question: 'Why did Emperor Susneyos publicly announce his adherence to Catholicism in 1622?',
+        options: [
+          'To escape persecution by the Quraysh tribe',
+          'To secure military aid from Ottoman Turkey',
+          'As a strategy to reinforce his political power',
+          'To relocate the royal capital to Lalibela'
+        ],
+        correct: 2,
+        en: 'Emperor Susneyos publicly converted to Catholicism in 1622 primarily as a political strategy to obtain Portuguese military support and reinforce his royal authority against internal rivals.',
+        am: 'አፄ ሱስንዮስ በ1622 ዓ.ም የካቶሊክ እምነትን መቀበላቸውን በይፋ ያወጁት ዋና ምክንያት የፖርቹጋልን ወታደራዊ ድጋፍ በማግኘት የፖለቲካ ሥልጣናቸውን ለማጠናከር ነበር።'
+      },
+      {
+        id: 19,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Fasilidas & Missionaries',
+        question: 'What action did Emperor Fasilidas take in 1636 following the civil war caused by Jesuit religious impositions?',
+        options: [
+          'He made Catholicism the official state religion',
+          'He expelled the Catholic Patriarch and European missionaries',
+          'He invited Protestant societies into Wolaita and Hadiya',
+          'He established a new capital at Adefa'
+        ],
+        correct: 1,
+        en: 'After Patriarch Afonso Mendes imposed harsh changes against Orthodox practices that sparked bloody civil war, Susneyos abdicated and his son Emperor Fasilidas expelled the Patriarch and European missionaries in 1636.',
+        am: 'የካቶሊክ ፓትርያርክ አፎንሶ ሜንዴዝ በኦርቶዶክስ ሥርዓቶች ላይ የጣሉት ለውጥ የእርስ በርስ ጦርነት በማስነሳቱ ሱስንዮስ ሥልጣን ሲለቁ ልጃቸው አፄ ፋሲለደስ በ1636 ዓ.ም ፓትርያርኩንና አውሮፓውያን ሚሲዮናውያንን ከሀገር አስወጡ።'
+      },
+      {
+        id: 20,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Early Islam & Aksum',
+        question: 'Why did Prophet Mohammed exempt the Kingdom of Aksum from future jihad?',
+        options: [
+          'Because Aksum paid annual gold tribute to Mecca',
+          'Because Aksumite troops conquered the Quraysh tribe',
+          'Because King Ezana converted to Islam in 615 AD',
+          'Because King Armah Ella Seham gave warm asylum to persecuted Muslim refugees'
+        ],
+        correct: 3,
+        en: 'In 615 AD, Prophet Mohammed sent persecuted followers led by Jafar Abu Talib to Aksum, where King Armah Ella Seham (Ahmed al-Nejash) granted them safe asylum until 628 AD. In gratitude, the Prophet exempted Aksum from future jihad.',
+        am: 'በ615 ዓ.ም በቁረይሽ ጎሳ ስደት የደረሰባቸውን የነቢዩ መሐመድ ተከታዮች የአክሱሙ ንጉሥ አርማህ እለ ሰሐም (አሕመድ አል-ነጃሺ) በክብር ተቀብሎ ጥገኝነት ስለሰጣቸው ነቢዩ አክሱምን ከጂሃድ ነፃ አድርገዋታል።'
+      },
+      {
+        id: 21,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Gateways of Islam',
+        question: 'Through which three main gateways was Islam peacefully introduced into Ethiopia and the Horn?',
+        options: [
+          'Nile Valley, Lake Tana, and Omo River',
+          'Red Sea, Gulf of Aden, and Indian Ocean',
+          'Blue Nile, Awash River, and Baro River',
+          'Adulis, Aksum, and Yeha'
+        ],
+        correct: 1,
+        en: 'Islam entered Ethiopia and the Horn peacefully via trade routes through three coastal gateways: the Red Sea in the north, the Gulf of Aden in the east, and the Indian Ocean in the southeast.',
+        am: 'እስልምና በነጋዴዎችና በሃይማኖት አስተማሪዎች አማካኝነት በሰላማዊ መንገድ ወደ ኢትዮጵያና አፍሪካ ቀንድ የገባው በሦስት ዋና ዋና በሮች ነው፤ እነሱም በሰሜን ቀይ ባህር፣ በምሥራቅ የኤደን ባህረ ሰላጤ እና በደቡብ ምሥራቅ ሕንድ ውቅያኖስ ናቸው።'
+      },
+      {
+        id: 22,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Expansion of Islam',
+        question: 'Why did Islam initially fail to penetrate the interior of northern Ethiopia from the Red Sea coastal lowlands?',
+        options: [
+          'Arab merchants refused to trade with highland communities',
+          'The Dahlak Sultanate prohibited inland travel',
+          'Constant droughts blocked all northern caravan routes',
+          'Christianity was already well-established in the northern highlands'
+        ],
+        correct: 3,
+        en: 'Although Islam became firmly established on the Dahlak Islands and Red Sea coast, it did not penetrate the northern interior highlands because Christianity had been deeply entrenched there since the mid-fourth century AD.',
+        am: 'እስልምና በዳህላክ ደሴቶችና በቀይ ባህር ዳርቻ ቢስፋፋም ወደ ሰሜን ኢትዮጵያ ደጋማ ክፍሎች መግባት ያልቻለው ክርስትና ከ4ኛው መቶ ክፍለ ዘመን አጋማሽ ጀምሮ በአካባቢው ሥር ሰዶ ስለነበር ነው።'
+      },
+      {
+        id: 23,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Zeila Port',
+        question: 'Which port on the Gulf of Aden became the primary gateway for Islam\'s expansion into eastern Harar, Shewa, and Wollo after the destruction of Adulis?',
+        options: [
+          'Zeila',
+          'Massawa',
+          'Brava',
+          'Merca'
+        ],
+        correct: 0,
+        en: 'After the destruction of Adulis in 702 AD, the port of Zeila on the Gulf of Aden grew in commercial importance and became the primary gateway for Muslim merchants spreading Islam into Harar, Shewa, Wollo, Bale, Arsi, and Hadiya.',
+        am: 'በ702 ዓ.ም የአዱሊስ ወደብ ከወደመ በኋላ በኤደን ባህረ ሰላጤ ላይ የሚገኘው የዘይላ (Zeila) ወደብ እያደገ መጥቶ እስልምና ወደ ሐረር፣ ሸዋ፣ ወሎ፣ ባሌ፣ አርሲና ሀዲያ እንዲስፋፋ ዋና በር ሆኗል።'
+      },
+      {
+        id: 24,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Land of Punt',
+        question: 'Which ancient state in the Horn of Africa traded gold, ivory, myrrh, and skins with Egypt as early as the third millennium BC?',
+        options: [
+          'Damat',
+          'Yeha',
+          'Punt',
+          'Hawulti-Melazo'
+        ],
+        correct: 2,
+        en: 'Punt was the earliest historically recorded state in the Horn of Africa, maintaining land and sea trade with Ancient Egypt since the third millennium BC, exporting gold, ivory, panther skins, myrrh, and ostrich feathers.',
+        am: 'ፑንት (Punt) በአፍሪካ ቀንድ በታሪክ የሚታወቅ የመጀመሪያው ጥንታዊ መንግሥት ሲሆን ከ3ኛው ሺህ ዓመት ቅድመ ልደተ ክርስቶስ ጀምሮ ከጥንቷ ግብፅ ጋር ወርቅ፣ የዝሆን ጥርስ፣ ከርቤ እና ቆዳ ይነግድ ነበር።'
+      },
+      {
+        id: 25,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Yeha',
+        question: 'Which pre-Aksumite center, located 30 km northeast of Aksum, reached its peak wealth between 750 and 500 BC and features a standing stone temple?',
+        options: [
+          'Kaskase',
+          'Coloe',
+          'Yeha',
+          'Addi-Seglemeni'
+        ],
+        correct: 2,
+        en: 'Yeha, situated 30 kilometers northeast of Aksum, emerged around 1000 BC and reached its peak prosperity between 750 and 500 BC, evidenced by its monumental standing stone temple and Sabaean inscriptions.',
+        am: 'ከአክሱም በስተሰሜን ምሥራቅ 30 ኪሎ ሜትር ርቀት ላይ የሚገኘው ይሐ (Yeha) በ1000 ዓ.ዓ ቅ.ል.ክ ገደማ ተመሥርቶ ከ750 እስከ 500 ዓ.ዓ ቅ.ል.ክ ከፍተኛ ብልጽግና ላይ የደረሰና እስካሁን የቆመ የድንጋይ ቤተ-መቅደስ ያለው ቦታ ነው።'
+      },
+      {
+        id: 26,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Pre-Aksumite Damat',
+        question: 'What political and religious title of South Arabian origin did the rulers of Damat adopt?',
+        options: [
+          'Mukarib',
+          'Negus',
+          'Abuna',
+          'Sultan'
+        ],
+        correct: 0,
+        en: 'Damat existed just prior to the rise of Aksum with its center south of Aksum. Its rulers adopted the South Arabian politico-religious title "Mukarib" and used the Red Sea port of Adulis.',
+        am: 'ከአክሱም በፊት የነበረው የዳዓማት (Damat) መንግሥት ነገሥታት ከደቡብ ዓረቢያ የተወረሰውን ፖለቲካዊና ሃይማኖታዊ ማዕረግ "ሙካሪብ" (Mukarib) ይጠቀሙ ነበር።'
+      },
+      {
+        id: 27,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Aksumite Languages',
+        question: 'Which languages were used in Aksumite inscriptions and coins before Ge\'ez evolved as a written language?',
+        options: [
+          'Arabic and Coptic',
+          'Latin and Hebrew',
+          'Beja and Agaw',
+          'Sabean and Greek'
+        ],
+        correct: 3,
+        en: 'Before Ge’ez developed as a written language during the first three centuries AD, Aksumite inscriptions and coins used Sabean and Greek—the latter serving as the lingua franca of Red Sea and Mediterranean trade.',
+        am: 'ግእዝ በጽሑፍ ቋንቋነት ከማደጉ በፊት በመጀመሪያዎቹ ሦስት መቶ ዓመታት በአክሱም ሳንቲሞችና የድንጋይ ላይ ጽሑፎች ላይ ሳባዊ (Sabean) እና ግሪክ (Greek) ቋንቋዎች ጥቅም ላይ ውለዋል።'
+      },
+      {
+        id: 28,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Decline of Aksum',
+        question: 'Which development around 702 AD dealt a severe blow to Aksum’s maritime trade and accelerated its decline?',
+        options: [
+          'The invasion of Aksum by Yekuno Amlak',
+          'The Arab control of the Red Sea and destruction of Adulis',
+          'The rebellion of the Makhzumite dynasty',
+          'The relocation of the capital to Roha'
+        ],
+        correct: 1,
+        en: 'The decline of Aksum began in earnest when Muslim Arabs took control of the Red Sea trade and destroyed the vital Aksumite port of Adulis in 702 AD, cutting off Aksum’s primary source of revenue.',
+        am: 'በ702 ዓ.ም ሙስሊም ዓረቦች የቀይ ባህርን ንግድ በመቆጣጠራቸውና ዋናውን የአክሱም የንግድ ወደብ አዱሊስን በማውደማቸው የአክሱም ኢኮኖሚያዊና ወታደራዊ ኃይል መዳከም ጀመረ።'
+      },
+      {
+        id: 29,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Shift Southward',
+        question: 'Which northern pastoral people’s repeated rebellions helped push the declining Aksumite state southward toward Kubar and the Agaw region?',
+        options: [
+          'Somali',
+          'Afar',
+          'Gumuz',
+          'Beja'
+        ],
+        correct: 3,
+        en: 'Unable to suppress the repeated rebellions of the Beja pastoralists from the north, the weakening Aksumite state shifted southward to Kubar in southern Tigray and eventually into the Agaw-inhabited highlands of Lasta.',
+        am: 'አክሱም ከሰሜን በኩል የተነሳውን የቤጃ (Beja) ሕዝብ አመፅ መቆጣጠር ባለመቻሉ የፖለቲካ ማዕከሉን ወደ ደቡብ ትግራይ (ኩባር) እና በኋላም አገዎች ወደሚኖሩበት ላስታ አካባቢ አዛወረ።'
+      },
+      {
+        id: 30,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Zagwe Foundation',
+        question: 'Who founded the Zagwe dynasty around 1150 AD with its capital at Adefa (Roha) in Lasta?',
+        options: [
+          'Emperor Lalibela',
+          'Mera Tekle Haymanot',
+          'King Yetbarek',
+          'Dil Naod'
+        ],
+        correct: 1,
+        en: 'Around 1150 AD, Mera Tekle Haymanot from the local Agaw ruling class of Lasta founded the Zagwe dynasty and established its capital at Adefa (later renamed Roha and Lalibela).',
+        am: 'በ1150 ዓ.ም ገደማ የላስታ አገው ገዢ መደብ አባል የነበረው መራ ተክለ ሃይማኖት (Mera Tekle Haymanot) ዋና ከተማውን በአደፋ (ሮሃ) በማድረግ የዛግዌን ሥርወ መንግሥት መሠረተ።'
+      },
+      {
+        id: 31,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Nature of Zagwe Rule',
+        question: 'How does the textbook characterize the rise of the Zagwe dynasty in relation to the Aksumite state?',
+        options: [
+          'As the complete destruction of Christian traditions',
+          'As a foreign invasion from South Arabia',
+          'As a political power shift rather than a new kingdom',
+          'As the establishment of an Islamic sultanate'
+        ],
+        correct: 2,
+        en: 'The founding of the Zagwe dynasty did not create a brand-new kingdom; rather, it represented an internal political power shift from the Semitic-speaking Aksumite elite to the Cushitic-speaking Agaw ruling class while preserving Christian and Aksumite traditions.',
+        am: 'የዛግዌ ሥርወ መንግሥት መመሥረት አዲስ መንግሥት መፍጠር ሳይሆን የፖለቲካ ሥልጣን ከሴማዊ ቋንቋ ተናጋሪ የአክሱም ገዢዎች ወደ ኩሻዊ ቋንቋ ተናጋሪ የአገው ገዢዎች የተሸጋገረበት የሥልጣን ሽግግር ነው።'
+      },
+      {
+        id: 32,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Zagwe Architecture',
+        question: 'For what enduring cultural achievement is the Zagwe dynasty most celebrated in Ethiopian history?',
+        options: [
+          'Constructing eleven monolithic rock-hewn churches at Lalibela',
+          'Minting the first gold coins in the Horn of Africa',
+          'Building the stone temple and masonry walls of Yeha',
+          'Establishing the port of Adulis on the Red Sea'
+        ],
+        correct: 0,
+        en: 'The Zagwe dynasty is renowned for its architectural mastery, specifically the eleven monolithic rock-hewn churches carved out of solid bedrock at Roha (Lalibela) during the reign of Emperor Lalibela in the early 13th century.',
+        am: 'የዛግዌ ሥርወ መንግሥት በኢትዮጵያ ታሪክ በዋናነት የሚታወቀው በንጉሥ ላሊበላ ዘመን ከአንድ ወጥ ድንጋይ ተፈልፍለው በታነጹት አሥራ አንዱ ውቅር አብያተ ክርስቲያናት ነው።'
+      },
+      {
+        id: 33,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Fall of Zagwe (Internal)',
+        question: 'Which internal weakness severely undermined the political stability of the Zagwe dynasty?',
+        options: [
+          'Frequent armed struggles over royal succession among princes',
+          'Complete abandonment of agriculture in favor of maritime trade',
+          'Conversion of Zagwe rulers to Judaism',
+          'Refusal to maintain diplomatic contact with Egypt'
+        ],
+        correct: 0,
+        en: 'Internally, the Zagwe dynasty suffered from chronic succession disputes among royal princes, which were frequently settled by force of arms rather than peaceful inheritance.',
+        am: 'ለዛግዌ ሥርወ መንግሥት መዳከምና መውደቅ ዋነኛው የውስጥ ምክንያት በነገሥታቱ ልጆች መካከል ሰላማዊ የሥልጣን ርክክብ ባለመኖሩ በየጊዜው ይነሳ የነበረው የሥልጣን ሽኩቻና ጦርነት ነው።'
+      },
+      {
+        id: 34,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Anti-Zagwe Opposition',
+        question: 'What ideological argument did clergy in Tigray and Amhara use to portray Zagwe kings as \'illegitimate\' rulers?',
+        options: [
+          'They claimed Zagwe rulers were not baptized Christians',
+          'They argued that Lasta had never been part of Aksum',
+          'They accused Zagwe kings of destroying Debre-Damo',
+          'They used the legend of Queen Sheba and King Solomon of Israel'
+        ],
+        correct: 3,
+        en: 'Clergy in Aksum and Debre-Damo propagated the legend of the Queen of Sheba and King Solomon of Israel to brand the Zagwe rulers as "usurpers" who did not descend from Menilek I.',
+        am: 'በትግራይና በአማራ የነበሩ ካህናት የንግሥተ ሳባንና የንጉሥ ሰለሞንን ታሪክ በመጠቀም የዛግዌ ነገሥታት ከቀዳማዊ ምኒልክ ዘር ስላልተወለዱ "ሕጋዊ ያልሆኑ ወራሪዎች" ናቸው የሚል ቅስቀሳ ያካሂዱ ነበር።'
+      },
+      {
+        id: 35,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — 1270 Transition',
+        question: 'Who defeated the last Zagwe king, Yetbarek, in 1270 AD to establish the \'Solomonic\' dynasty?',
+        options: [
+          'Umar Walasma',
+          'Yekuno Amlak',
+          'Armah Ella Seham',
+          'King Kaleb'
+        ],
+        correct: 1,
+        en: 'In 1270 AD, an Amhara chief named Yekuno Amlak organized a military movement, defeated the last Zagwe king Yetbarek, and established the "Solomonic" dynasty.',
+        am: 'በ1270 ዓ.ም ከአማራ አካባቢ የተነሳው ይኩኖ አምላክ የመጨረሻውን የዛግዌ ንጉሥ ይትባረክን በጦርነት በማሸነፍ "ሰለሞናዊ" የተባለውን ሥርወ መንግሥት መሠረተ።'
+      },
+      {
+        id: 36,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Sultanate of Shewa',
+        question: 'Which Muslim state, founded in 896 AD on the left bank of the Awash River, was the earliest Muslim sultanate in the Ethiopian interior?',
+        options: [
+          'Sultanate of Ifat',
+          'Sultanate of Dahlak',
+          'Sultanate of Shewa',
+          'Sultanate of Adal'
+        ],
+        correct: 2,
+        en: 'Following the spread of Islam along the Zeila trade route, the Sultanate of Shewa was established in 896 AD in the hot lowlands on the left bank of the Awash River, becoming the earliest Muslim sultanate in the interior.',
+        am: 'እስልምና በዘይላ የንግድ መስመር ወደ መሃል ሀገር መስፋፋቱን ተከትሎ በ896 ዓ.ም በአዋሽ ወንዝ ግራ ዳርቻ የተመሠረተው የሸዋ ሱልጣኔት በኢትዮጵያ የውስጥ ክፍል የመጀመሪያው የሙስሊም መንግሥት ነው።'
+      },
+      {
+        id: 37,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Makhzumite Dynasty',
+        question: 'From which South Arabian clan did the founders of the Sultanate of Shewa claim descent?',
+        options: [
+          'Quraysh',
+          'Makhzumite',
+          'Walasma',
+          'Sabean'
+        ],
+        correct: 1,
+        en: 'The rulers of the Sultanate of Shewa claimed descent from the Makhzumite clan of South Arabia, hence their ruling house is known as the Makhzumite dynasty.',
+        am: 'የሸዋ ሱልጣኔት መሥራቾች የዘር ሐረጋቸው ከደቡብ ዓረቢያው መኽዙሚ (Makhzumite) ጎሳ እንደሚመዘዝ ስለሚናገሩ ሥርወ መንግሥታቸው መኽዙማዊ ይባላል።'
+      },
+      {
+        id: 38,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Decline of Shewa Sultanate',
+        question: 'Which internal factor led to the final decline of the Makhzumite dynasty of the Sultanate of Shewa?',
+        options: [
+          'Internal power struggles within the ruling family',
+          'A devastating naval blockade by Aksumite ships',
+          'Mass migration of its population to the Dahlak Islands',
+          'Religious persecution by Jesuit missionaries'
+        ],
+        correct: 0,
+        en: 'Chronic internal power struggles among members of the Makhzumite ruling family severely weakened the Sultanate of Shewa, paving the way for its overthrow by Ifat in 1285 AD.',
+        am: 'በሸዋ ሱልጣኔት ገዢ ቤተሰቦች መካከል የተፈጠረው የውስጥ የሥልጣን ሽኩቻ ሱልጣኔቱን ስላዳከመው በ1285 ዓ.ም በይፋት ሱልጣኔት እንዲወድም ምክንያት ሆኗል።'
+      },
+      {
+        id: 39,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Rise of Ifat',
+        question: 'Who founded the Walasma dynasty of Ifat that overthrew the Makhzumite dynasty of Shewa in 1285 AD?',
+        options: [
+          'Jafar Abu Talib',
+          'Ahmed al-Nejash',
+          'Umar Walasma',
+          'Mera Tekle Haymanot'
+        ],
+        correct: 2,
+        en: 'Umar Walasma founded the Sultanate of Ifat (and the Walasma dynasty) to the south of Shewa and destroyed the older Makhzumite dynasty in 1285 AD.',
+        am: 'ከሸዋ በስተደቡብ የተመሠረተውን የይፋት ሱልጣኔት የመሠረተውና በ1285 ዓ.ም የሸዋውን መኽዙማዊ ሥርወ መንግሥት የደመሰሰው ዑመር ወላስማ (Umar Walasma) ነው።'
+      },
+      {
+        id: 40,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Christian-Muslim Rivalry',
+        question: 'What became the primary source of conflict between the Sultanate of Ifat and the restored Christian highland state after 1270?',
+        options: [
+          'Disputes over the appointment of Egyptian bishops',
+          'Competition over control of the Dahlak pearl fisheries',
+          'Succession crises within the Lasta royal family',
+          'The desire to control the profitable Zeila trade and trade routes'
+        ],
+        correct: 3,
+        en: 'Both the Sultanate of Ifat and the newly restored "Solomonic" Christian kingdom sought monopoly control over the lucrative long-distance trade routes linking the interior to the port of Zeila, making trade control the core driver of their rivalry.',
+        am: 'ከ1270 ዓ.ም በኋላ በተመለሰው የክርስቲያን መንግሥት እና በይፋት ሱልጣኔት መካከል ለተነሳው ተደጋጋሚ ግጭት ዋነኛው መንስኤ ከፍተኛ ገቢ የሚያስገኘውን የዘይላ የንግድ መስመር የመቆጣጠር ፍላጎት ነበር።'
+      },
+
+      // --- 5 INTERACTIVE MATCHING ITEMS (From Unit 3 Review Questions) ---
+      {
+        id: 41,
+        type: 'matching',
+        category: 'Part II: Interactive Matching — Language Families & Speakers',
+        question: 'Match the language family in Column A with its correct speaker group in Column B:',
+        promptItem: 'Column A Item 1: Chari-Nile Language Family',
+        options: [
+          'A. Ma’o',
+          'B. Argoba',
+          'C. Erob (Saho)',
+          'D. Konta',
+          'E. Mursi'
+        ],
+        correct: 4,
+        en: 'Mursi (along with Anuak, Nuer, Mi’en, Majang, Benishangul, Kunama, Surma, and Tirma) belongs to the Chari-Nile family of the Nilo-Saharan super-family.',
+        am: 'ሙርሲ (Mursi) እንዲሁም አኙዋክ፣ ኑዌር፣ ማጃንግ እና ኩናማ በናይሎ-ሰሃራን ልዕለ-ቤተሰብ ስር በሚገኘው የቻሪ-ናይል (Chari-Nile) ቋንቋ ቤተሰብ ውስጥ ይመደባሉ።'
+      },
+      {
+        id: 42,
+        type: 'matching',
+        category: 'Part II: Interactive Matching — Language Families & Speakers',
+        question: 'Match the language family in Column A with its correct speaker group in Column B:',
+        promptItem: 'Column A Item 2: Semitic Language Family',
+        options: [
+          'A. Ma’o',
+          'B. Argoba',
+          'C. Erob (Saho)',
+          'D. Konta',
+          'E. Mursi'
+        ],
+        correct: 1,
+        en: 'Argoba (Argobba) belongs to the Southern Semitic branch of the Afro-Asiatic super-family, alongside Amharic, Guraghigna, Siltie, Harari, and Zay.',
+        am: 'አርጎባ (Argoba) ከአማርኛ፣ ጉራጊኛ፣ ስልጤኛ፣ ሐረሪ እና ዛይ ጋር በአፍሮ-እስያቲክ ልዕለ-ቤተሰብ ስር በሚገኘው የደቡብ ሴማዊ (Semitic) ቋንቋ ቤተሰብ ውስጥ ይመደባል።'
+      },
+      {
+        id: 43,
+        type: 'matching',
+        category: 'Part II: Interactive Matching — Language Families & Speakers',
+        question: 'Match the language family in Column A with its correct speaker group in Column B:',
+        promptItem: 'Column A Item 3: Koman Language Family',
+        options: [
+          'A. Ma’o',
+          'B. Argoba',
+          'C. Erob (Saho)',
+          'D. Konta',
+          'E. Mursi'
+        ],
+        correct: 0,
+        en: 'Ma’o (along with Gumuz, Koma, Sese, and Komo) belongs to the Koman family of the Nilo-Saharan super-family.',
+        am: 'ማኦ (Ma’o) ከጉሙዝ፣ ኮማ፣ ሰሴ እና ኮሞ ጋር በናይሎ-ሰሃራን ልዕለ-ቤተሰብ ስር በሚገኘው የኮማን (Koman) ቋንቋ ቤተሰብ ውስጥ ይመደባል።'
+      },
+      {
+        id: 44,
+        type: 'matching',
+        category: 'Part II: Interactive Matching — Language Families & Speakers',
+        question: 'Match the language family in Column A with its correct speaker group in Column B:',
+        promptItem: 'Column A Item 4: Omotic Language Family',
+        options: [
+          'A. Ma’o',
+          'B. Argoba',
+          'C. Erob (Saho)',
+          'D. Konta',
+          'E. Mursi'
+        ],
+        correct: 3,
+        en: 'Konta belongs to the Omotic language family of the Afro-Asiatic super-family, spoken primarily in southwestern Ethiopia near the Omo River basin.',
+        am: 'ኮንታ (Konta) በዋናነት በደቡብ ምዕራብ ኢትዮጵያ በኦሞ ወንዝ ተፋሰስ አካባቢ በሚነገረው የኦሞአዊ (Omotic) ቋንቋ ቤተሰብ ውስጥ ይመደባል።'
+      },
+      {
+        id: 45,
+        type: 'matching',
+        category: 'Part II: Interactive Matching — Language Families & Speakers',
+        question: 'Match the language family in Column A with its correct speaker group in Column B:',
+        promptItem: 'Column A Item 5: Cushitic Language Family',
+        options: [
+          'A. Ma’o',
+          'B. Argoba',
+          'C. Erob (Saho)',
+          'D. Konta',
+          'E. Mursi'
+        ],
+        correct: 2,
+        en: 'Erob (Saho) belongs to the Lowland East Cushitic branch of the Cushitic language family within the Afro-Asiatic super-family.',
+        am: 'ኢሮብ/ሳሆ (Erob/Saho) በአፍሮ-እስያቲክ ልዕለ-ቤተሰብ ስር በሚገኘው የቆላ ምሥራቅ ኩሻዊ (Cushitic) ቋንቋ ቤተሰብ ውስጥ ይመደባል።'
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    let studentName = '';
+    let studentId = '';
+    let currentIndex = 0;
+    let userAnswers = new Array(quizItems.length).fill(null); // stores selected option index or null
+    let isSubmitted = false;
+    let autoNarrate = true;
+    let selectedVoice = null;
+    let submissionsLog = JSON.parse(localStorage.getItem('g9_hist_u3_submissions') || '[]');
+
+    // =========================================================================
+    // BRITISH FEMALE VOICE NARRATOR SETUP (Web Speech API)
+    // =========================================================================
+    function loadBritishFemaleVoice() {
+      if (!('speechSynthesis' in window)) {
+        document.getElementById('voiceDetectedLabel').textContent = 'Speech Synthesis Unsupported';
+        return;
+      }
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+
+      // Priority list for British Female English voices across Chrome, Edge, Safari, macOS, Windows
+      const preferredNames = [
+        'Google UK English Female',
+        'Microsoft Hazel',
+        'Microsoft Libby',
+        'Microsoft Sonia',
+        'Kate',
+        'Serena',
+        'Fiona',
+        'Martha',
+        'Stephanie'
+      ];
+
+      let found = null;
+      for (const name of preferredNames) {
+        found = voices.find(v => v.name.includes(name));
+        if (found) break;
+      }
+      if (!found) {
+        found = voices.find(v => (v.lang === 'en-GB' || v.lang === 'en_GB') && /female|woman|girl|hazel|libby|sonia|kate|serena/i.test(v.name));
+      }
+      if (!found) {
+        found = voices.find(v => v.lang === 'en-GB' || v.lang === 'en_GB');
+      }
+      if (!found) {
+        found = voices.find(v => v.lang.startsWith('en'));
+      }
+
+      selectedVoice = found || voices[0];
+      const labelEl = document.getElementById('voiceDetectedLabel');
+      if (labelEl && selectedVoice) {
+        labelEl.textContent = `${selectedVoice.name} (${selectedVoice.lang})`;
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      loadBritishFemaleVoice();
+      window.speechSynthesis.onvoiceschanged = loadBritishFemaleVoice;
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      if (!selectedVoice) loadBritishFemaleVoice();
+      if (selectedVoice) utterance.voice = selectedVoice;
+      utterance.lang = 'en-GB';
+      utterance.rate = 0.98;
+      utterance.pitch = 1.08;
+
+      const btn = document.getElementById('narratorToggleBtn');
+      utterance.onstart = () => btn.classList.add('speaking-pulse');
+      utterance.onend = () => btn.classList.remove('speaking-pulse');
+      utterance.onerror = () => btn.classList.remove('speaking-pulse');
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function toggleAutoNarrate() {
+      autoNarrate = !autoNarrate;
+      const statusText = document.getElementById('narratorStatusText');
+      const btn = document.getElementById('narratorToggleBtn');
+      if (autoNarrate) {
+        statusText.textContent = 'UK Voice: ON';
+        btn.classList.remove('bg-slate-600');
+        btn.classList.add('bg-emerald-700');
+        showToast('British female narrator enabled.');
+        narrateCurrentScreen();
+      } else {
+        window.speechSynthesis.cancel();
+        statusText.textContent = 'UK Voice: OFF';
+        btn.classList.remove('bg-emerald-700');
+        btn.classList.add('bg-slate-600');
+        showToast('Narrator muted.');
+      }
+    }
+
+    function testBritishVoice() {
+      speakText('Good day! Welcome to your Grade 9 History Unit 3 interactive examination. Please enter your full name and student ID number to begin.');
+    }
+
+    function narrateCurrentScreen() {
+      if (!document.getElementById('welcomeScreen').classList.contains('hidden')) {
+        testBritishVoice();
+        return;
+      }
+      if (!document.getElementById('quizScreen').classList.contains('hidden')) {
+        const item = quizItems[currentIndex];
+        const letters = ['A', 'B', 'C', 'D', 'E'];
+        let script = `Question ${item.id}. ${item.question} `;
+        if (item.type === 'matching') {
+          script += `${item.promptItem}. `;
+        }
+        item.options.forEach((opt, i) => {
+          const cleanOpt = item.type === 'matching' ? opt : `${letters[i]}. ${opt}`;
+          script += `Option ${cleanOpt}. `;
+        });
+        speakText(script);
+      }
+    }
+
+    function narrateExplanation() {
+      const item = quizItems[currentIndex];
+      speakText(item.en);
+    }
+
+    // =========================================================================
+    // TOAST NOTIFICATION HELPER (NO alert() USED)
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const msgEl = document.getElementById('toastMessage');
+      msgEl.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3600);
+    }
+
+    // =========================================================================
+    // NAVIGATION & QUIZ LOGIC
+    // =========================================================================
+    function updateSubmissionBadge() {
+      document.getElementById('submissionBadge').textContent = submissionsLog.length;
+    }
+    updateSubmissionBadge();
+
+    function startQuiz(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('studentName').value.trim();
+      const idInput = document.getElementById('studentId').value.trim();
+      if (!nameInput || !idInput) {
+        showToast('Please enter both your Full Name and Student ID Number.');
+        return;
+      }
+      studentName = nameInput;
+      studentId = idInput;
+      currentIndex = 0;
+      userAnswers = new Array(quizItems.length).fill(null);
+      isSubmitted = false;
+
+      document.getElementById('displayStudentName').textContent = studentName;
+      document.getElementById('displayStudentId').textContent = `ID: ${studentId}`;
+
+      document.getElementById('welcomeScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('teacherScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+
+      buildQuestionGrid();
+      renderQuestion();
+    }
+
+    function buildQuestionGrid() {
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      quizItems.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = `navPill_${idx}`;
+        btn.textContent = item.id;
+        btn.onclick = () => {
+          currentIndex = idx;
+          renderQuestion();
+        };
+        btn.className = 'w-8 h-8 rounded-lg text-xs font-bold shrink-0 border transition flex items-center justify-center';
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateQuestionGridStyles() {
+      quizItems.forEach((item, idx) => {
+        const pill = document.getElementById(`navPill_${idx}`);
+        if (!pill) return;
+        const ans = userAnswers[idx];
+        let classes = 'w-8 h-8 rounded-lg text-xs font-bold shrink-0 border transition flex items-center justify-center ';
+        if (idx === currentIndex) {
+          classes += 'ring-2 ring-slate-900 scale-105 ';
+        }
+        if (ans === null) {
+          classes += 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100';
+        } else if (ans === item.correct) {
+          classes += 'bg-emerald-600 text-white border-emerald-700';
+        } else {
+          classes += 'bg-rose-600 text-white border-rose-700';
+        }
+        pill.className = classes;
+      });
+    }
+
+    function updateHeaderStats() {
+      let score = 0;
+      let answered = 0;
+      userAnswers.forEach((ans, idx) => {
+        if (ans !== null) {
+          answered++;
+          if (ans === quizItems[idx].correct) score++;
+        }
+      });
+      document.getElementById('liveScore').textContent = score;
+      document.getElementById('answeredCount').textContent = answered;
+      const pct = Math.round(((currentIndex + 1) / quizItems.length) * 100);
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    function renderQuestion() {
+      const item = quizItems[currentIndex];
+      const selected = userAnswers[currentIndex];
+      const isLocked = selected !== null;
+
+      document.getElementById('questionCategoryBadge').textContent = item.category;
+      document.getElementById('questionNumberLabel').textContent = `Question ${item.id} of ${quizItems.length}`;
+      document.getElementById('questionText').textContent = item.question;
+
+      // Matching item prompt box
+      const matchingBox = document.getElementById('matchingPromptBox');
+      if (item.type === 'matching') {
+        matchingBox.textContent = item.promptItem;
+        matchingBox.classList.remove('hidden');
+      } else {
+        matchingBox.classList.add('hidden');
+      }
+
+      // Lock badge
+      const lockBadge = document.getElementById('lockBadge');
+      if (isLocked) {
+        lockBadge.classList.remove('hidden');
+      } else {
+        lockBadge.classList.add('hidden');
+      }
+
+      // Render Options
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      // Adaptive grid: 2 columns on desktop for short MCQs, 1 column for long MCQs or 5-option Matching
+      const maxLen = Math.max(...item.options.map(o => o.length));
+      if (item.type === 'mcq' && maxLen <= 42) {
+        container.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+      } else {
+        container.className = 'grid grid-cols-1 gap-3';
+      }
+
+      item.options.forEach((optText, optIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isLocked;
+
+        let baseStyle = 'option-btn w-full text-left p-4 rounded-2xl border-2 flex items-center justify-between gap-3 font-medium text-sm sm:text-base ';
+        let badgeStyle = 'w-8 h-8 rounded-xl flex items-center justify-center font-extrabold text-sm shrink-0 ';
+        let statusTag = '';
+
+        if (!isLocked) {
+          baseStyle += 'bg-white border-slate-200 hover:border-emerald-600 hover:bg-emerald-50/40 text-slate-800 cursor-pointer';
+          badgeStyle += 'bg-slate-100 text-slate-700';
+        } else {
+          btn.classList.add('cursor-not-allowed');
+          if (optIdx === item.correct) {
+            baseStyle += 'bg-emerald-50 border-emerald-600 text-emerald-950 shadow-sm';
+            badgeStyle += 'bg-emerald-600 text-white';
+            statusTag = '<span class="text-xs font-extrabold uppercase px-2.5 py-1 rounded-lg bg-emerald-600 text-white shrink-0">Correct Answer</span>';
+          } else if (optIdx === selected && selected !== item.correct) {
+            baseStyle += 'bg-rose-50 border-rose-600 text-rose-950';
+            badgeStyle += 'bg-rose-600 text-white';
+            statusTag = '<span class="text-xs font-extrabold uppercase px-2.5 py-1 rounded-lg bg-rose-600 text-white shrink-0">Your Choice (Wrong)</span>';
+          } else {
+            baseStyle += 'bg-slate-50/70 border-slate-200 text-slate-400 opacity-75';
+            badgeStyle += 'bg-slate-200 text-slate-500';
+          }
+        }
+
+        btn.className = baseStyle;
+        const displayLabel = item.type === 'matching' ? optText : optText;
+        btn.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="${badgeStyle}">${letters[optIdx]}</span>
+            <span>${displayLabel}</span>
+          </div>
+          ${statusTag}
+        `;
+
+        if (!isLocked) {
+          btn.onclick = () => selectOption(optIdx);
+        }
+
+        container.appendChild(btn);
+      });
+
+      // Feedback & Bilingual Explanation
+      const fbPanel = document.getElementById('feedbackPanel');
+      if (isLocked) {
+        const isCorrect = selected === item.correct;
+        fbPanel.classList.remove('hidden', 'bg-emerald-50/90', 'border-emerald-300', 'bg-rose-50/90', 'border-rose-300');
+        const statusBadge = document.getElementById('feedbackStatusBadge');
+        const correctLabel = document.getElementById('feedbackCorrectLabel');
+
+        if (isCorrect) {
+          fbPanel.classList.add('bg-emerald-50/90', 'border-emerald-300');
+          statusBadge.className = 'px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wide bg-emerald-600 text-white';
+          statusBadge.textContent = 'Correct!';
+          correctLabel.className = 'text-sm font-bold text-emerald-900';
+          correctLabel.textContent = `Well done! Option ${letters[item.correct]} is accurate.`;
+        } else {
+          fbPanel.classList.add('bg-rose-50/90', 'border-rose-300');
+          statusBadge.className = 'px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wide bg-rose-600 text-white';
+          statusBadge.textContent = 'Incorrect — Locked';
+          correctLabel.className = 'text-sm font-bold text-rose-900';
+          correctLabel.textContent = `Correct Answer: ${letters[item.correct]} (${item.options[item.correct]})`;
+        }
+
+        document.getElementById('explanationEn').textContent = item.en;
+        document.getElementById('explanationAm').textContent = item.am;
+      } else {
+        fbPanel.classList.add('hidden');
+      }
+
+      // Navigation buttons state
+      document.getElementById('backBtn').disabled = currentIndex === 0;
+      const skipBtn = document.getElementById('skipBtn');
+      const skipText = document.getElementById('skipBtnText');
+      if (currentIndex === quizItems.length - 1) {
+        skipText.textContent = 'Jump to First Unanswered';
+      } else {
+        skipText.textContent = isLocked ? 'Next Question' : 'Skip / Jump Next';
+      }
+
+      updateHeaderStats();
+      updateQuestionGridStyles();
+
+      if (autoNarrate && !isLocked) {
+        narrateCurrentScreen();
+      }
+    }
+
+    function selectOption(optIdx) {
+      // Irreversible lock: ignore if already answered
+      if (userAnswers[currentIndex] !== null) return;
+
+      userAnswers[currentIndex] = optIdx;
+      const item = quizItems[currentIndex];
+      const isCorrect = optIdx === item.correct;
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      renderQuestion();
+
+      if (autoNarrate) {
+        const feedbackSpeech = isCorrect
+          ? `Correct! ${item.en}`
+          : `Incorrect. The correct answer is Option ${letters[item.correct]}, ${item.options[item.correct]}. ${item.en}`;
+        speakText(feedbackSpeech);
+      }
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function skipOrNextQuestion() {
+      if (currentIndex < quizItems.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        jumpToNextUnanswered();
+      }
+    }
+
+    function jumpToNextUnanswered() {
+      // Search forward from currentIndex + 1, then wrap around
+      for (let i = currentIndex + 1; i < quizItems.length; i++) {
+        if (userAnswers[i] === null) {
+          currentIndex = i;
+          renderQuestion();
+          return;
+        }
+      }
+      for (let i = 0; i < currentIndex; i++) {
+        if (userAnswers[i] === null) {
+          currentIndex = i;
+          renderQuestion();
+          return;
+        }
+      }
+      showToast('All 45 questions have been answered! You may submit your exam now.');
+    }
+
+    // =========================================================================
+    // AUTO-GRADING, EMAIL REPORT & TEACHER DASHBOARD
+    // =========================================================================
+    function calculateLetterGrade(pct) {
+      if (pct >= 90) return 'A+';
+      if (pct >= 85) return 'A';
+      if (pct >= 80) return 'A-';
+      if (pct >= 75) return 'B+';
+      if (pct >= 70) return 'B';
+      if (pct >= 65) return 'B-';
+      if (pct >= 60) return 'C+';
+      if (pct >= 50) return 'C';
+      if (pct >= 40) return 'D';
+      return 'F';
+    }
+
+    function buildEmailBody(record) {
+      const lines = [
+        'GRADE 9 HISTORY — UNIT 3 EXAMINATION SCORE REPORT',
+        '==================================================',
+        `Student Full Name : ${record.name}`,
+        `Student ID Number : ${record.id}`,
+        `Date & Time       : ${record.timestamp}`,
+        `Final Score       : ${record.score} / ${record.total}`,
+        `Percentage        : ${record.percentage}%`,
+        `Letter Grade      : ${record.grade}`,
+        `Unanswered Items  : ${record.unanswered}`,
+        '==================================================',
+        'Item-by-Item Summary:',
+        record.itemSummary
+      ];
+      return lines.join('\n');
+    }
+
+    function submitQuiz() {
+      window.speechSynthesis.cancel();
+      let score = 0;
+      let unanswered = 0;
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      const summaryParts = [];
+
+      quizItems.forEach((item, idx) => {
+        const ans = userAnswers[idx];
+        if (ans === null) {
+          unanswered++;
+          summaryParts.push(`Q${item.id}: Skipped (Correct: ${letters[item.correct]})`);
+        } else if (ans === item.correct) {
+          score++;
+          summaryParts.push(`Q${item.id}: ${letters[ans]} [Correct]`);
+        } else {
+          summaryParts.push(`Q${item.id}: ${letters[ans]} [Wrong, Correct: ${letters[item.correct]}]`);
+        }
+      });
+
+      const percentage = Math.round((score / quizItems.length) * 100);
+      const grade = calculateLetterGrade(percentage);
+      const timestamp = new Date().toLocaleString();
+
+      const record = {
+        name: studentName,
+        id: studentId,
+        score,
+        total: quizItems.length,
+        percentage,
+        grade,
+        unanswered,
+        timestamp,
+        itemSummary: summaryParts.join(' | ')
+      };
+
+      submissionsLog.unshift(record);
+      localStorage.setItem('g9_hist_u3_submissions', JSON.stringify(submissionsLog));
+      updateSubmissionBadge();
+
+      // Populate Result Screen
+      document.getElementById('resStudentName').textContent = studentName;
+      document.getElementById('resStudentId').textContent = `Student ID: ${studentId}`;
+      document.getElementById('resTotalScore').textContent = `${score} / ${quizItems.length}`;
+      document.getElementById('resPercentage').textContent = `${percentage}%`;
+      document.getElementById('resLetterGrade').textContent = grade;
+      document.getElementById('resUnanswered').textContent = unanswered;
+
+      const subject = encodeURIComponent(`Grade 9 History Unit 3 Score — ${studentName} (ID: ${studentId}) — ${score}/${quizItems.length} (${percentage}%)`);
+      const body = encodeURIComponent(buildEmailBody(record));
+      document.getElementById('mailtoLink').href = `mailto:mesayferedegn2@gmail.com?subject=${subject}&body=${body}`;
+
+      renderFullReview();
+
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (autoNarrate) {
+        speakText(`Examination submitted, ${studentName}. Your final score is ${score} out of ${quizItems.length}, which is ${percentage} percent, Grade ${grade}. You may now click Send Score via Email to notify your teacher.`);
+      }
+    }
+
+    function copyReportToClipboard() {
+      if (!submissionsLog.length) return;
+      const text = buildEmailBody(submissionsLog[0]);
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      showToast('Score report copied to clipboard! Ready to paste into email.');
+    }
+
+    function renderFullReview() {
+      const list = document.getElementById('reviewList');
+      list.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      quizItems.forEach((item, idx) => {
+        const ans = userAnswers[idx];
+        const isCorrect = ans === item.correct;
+        const card = document.createElement('div');
+        card.className = `p-4 sm:p-5 rounded-2xl border ${isCorrect ? 'bg-emerald-50/50 border-emerald-200' : 'bg-rose-50/50 border-rose-200'}`;
+
+        const userChoiceText = ans === null
+          ? '<span class="text-amber-700 font-bold">Not Answered</span>'
+          : `<span class="${isCorrect ? 'text-emerald-700' : 'text-rose-700'} font-bold">${letters[ans]}. ${item.options[ans]}</span>`;
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-extrabold uppercase text-slate-500">Question ${item.id} &bull; ${item.type === 'matching' ? 'Matching' : 'MCQ'}</span>
+            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${isCorrect ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
+              ${isCorrect ? 'Correct (+1)' : 'Incorrect (0)'}
+            </span>
+          </div>
+          <p class="font-bold text-slate-900 text-sm sm:text-base mb-2">${item.question} ${item.type === 'matching' ? `— <em>${item.promptItem}</em>` : ''}</p>
+          <div class="text-xs sm:text-sm space-y-1 mb-3">
+            <div>Your Answer: ${userChoiceText}</div>
+            <div>Correct Answer: <span class="text-emerald-800 font-bold">${letters[item.correct]}. ${item.options[item.correct]}</span></div>
+          </div>
+          <div class="text-xs text-slate-700 bg-white p-3 rounded-xl border border-slate-200 space-y-1.5">
+            <p><strong>EN:</strong> ${item.en}</p>
+            <p class="ethiopic"><strong>አማርኛ:</strong> ${item.am}</p>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function retakeQuiz() {
+      window.speechSynthesis.cancel();
+      document.getElementById('studentName').value = '';
+      document.getElementById('studentId').value = '';
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('teacherScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('welcomeScreen').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // TEACHER DASHBOARD FUNCTIONS
+    // =========================================================================
+    let previousActiveScreen = 'welcomeScreen';
+
+    function openTeacherDashboard() {
+      window.speechSynthesis.cancel();
+      ['welcomeScreen', 'quizScreen', 'resultScreen'].forEach(id => {
+        if (!document.getElementById(id).classList.contains('hidden')) {
+          previousActiveScreen = id;
+        }
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById('teacherScreen').classList.remove('hidden');
+      renderTeacherDashboard();
+    }
+
+    function closeTeacherDashboard() {
+      document.getElementById('teacherScreen').classList.add('hidden');
+      document.getElementById(previousActiveScreen).classList.remove('hidden');
+    }
+
+    function renderTeacherDashboard() {
+      const total = submissionsLog.length;
+      document.getElementById('dashTotalStudents').textContent = total;
+
+      if (total === 0) {
+        document.getElementById('dashAvgScore').textContent = '0%';
+        document.getElementById('dashHighScore').textContent = '0 / 45';
+        document.getElementById('dashPassRate').textContent = '0%';
+        return;
+      }
+
+      const avgPct = Math.round(submissionsLog.reduce((acc, r) => acc + r.percentage, 0) / total);
+      const highest = submissionsLog.reduce((max, r) => r.score > max ? r.score : max, 0);
+      const passed = submissionsLog.filter(r => r.percentage >= 50).length;
+      const passRate = Math.round((passed / total) * 100);
+
+      document.getElementById('dashAvgScore').textContent = `${avgPct}%`;
+      document.getElementById('dashHighScore').textContent = `${highest} / 45`;
+      document.getElementById('dashPassRate').textContent = `${passRate}%`;
+
+      const tbody = document.getElementById('dashboardTableBody');
+      tbody.innerHTML = '';
+
+      submissionsLog.forEach((rec, i) => {
+        const subject = encodeURIComponent(`Grade 9 History Unit 3 Score — ${rec.name} (ID: ${rec.id}) — ${rec.score}/${rec.total}`);
+        const body = encodeURIComponent(buildEmailBody(rec));
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50';
+        tr.innerHTML = `
+          <td class="py-3 px-4 font-semibold text-slate-500">${i + 1}</td>
+          <td class="py-3 px-4 font-bold text-slate-900">${rec.name}</td>
+          <td class="py-3 px-4 font-mono text-xs text-slate-700">${rec.id}</td>
+          <td class="py-3 px-4 font-extrabold text-emerald-800">${rec.score} / ${rec.total}</td>
+          <td class="py-3 px-4 font-semibold">${rec.percentage}%</td>
+          <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-md text-xs font-extrabold bg-amber-100 text-amber-900">${rec.grade}</span></td>
+          <td class="py-3 px-4 text-xs text-slate-500">${rec.timestamp}</td>
+          <td class="py-3 px-4">
+            <a href="mailto:mesayferedegn2@gmail.com?subject=${subject}&body=${body}"
+               class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800 transition">
+              Email Teacher
+            </a>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function exportCSV() {
+      if (!submissionsLog.length) {
+        showToast('No student records available to export.');
+        return;
+      }
+      const headers = ['Full Name', 'Student ID', 'Score', 'Total', 'Percentage', 'Grade', 'Unanswered', 'Timestamp'];
+      const rows = submissionsLog.map(r => [
+        `"${r.name.replace(/"/g, '""')}"`,
+        `"${r.id.replace(/"/g, '""')}"`,
+        r.score,
+        r.total,
+        `${r.percentage}%`,
+        r.grade,
+        r.unanswered,
+        `"${r.timestamp}"`
+      ]);
+      const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement('a');
+      link.setAttribute('href', encodedUri);
+      link.setAttribute('download', 'Grade9_History_Unit3_Results.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('CSV results exported successfully.');
+    }
+  </script>
+</body>
+</html>
